@@ -153,7 +153,6 @@ main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
 #colle img{transition: all .3s; border-radius: 15px; transition: all .3s;}
 #colle .title{margin-top: 30px;}
 #colle img:hover{transform: scale(1.05);}
-#colle .image{border-radius: 15px; overflow: hidden; }
 #colle .image:hover{box-shadow: 0 8px 21px #0003;}*/
 
 
