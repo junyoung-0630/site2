@@ -12,6 +12,8 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+  <script src="./js/EzenScrollClass.js"></script>
 </head>
 
 <body>
@@ -105,6 +107,8 @@
         <!-- If we need navigation buttons -->
         <div class="swiper-button-prev"></div>
         <div class="swiper-button-next"></div>
+      </section>
+
 
       <section id="search">
         <p><input type="text" placeholder="기록물을 위해 검색어를 입력해주세요">
@@ -293,29 +297,51 @@
 
   </main>
 
-<script>
-  const swiper = new Swiper('.swiper', {
-  loop: true,
-  effect: "fade",
+  <script>
+    const swiper = new Swiper('.swiper', {
+      loop: true,
+      effect: "fade",
 
-  autoplay: {
+      autoplay: {
         delay: 2500, //밀리초단위=2.5초
         disableOnInteraction: false,
       },
 
-  // If we need pagination
-  pagination: {
-    el: '.swiper-pagination',
-    type: "fraction",
-  },
+      // If we need pagination
+      pagination: {
+        el: '.swiper-pagination',
+        type: "fraction",
+      },
 
-  // Navigation arrows
-  navigation: {
-    nextEl: '.swiper-button-next',
-    prevEl: '.swiper-button-prev',
-  },
-  });
-</script>
+      // Navigation arrows
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+
+
+
+
+
+    /* 스크롤클래스 플러그인 호출하기*/
+    var header_plugin = new EzenScrollClass("header", {
+      baseline: 200
+    });
+
+
+    var container_plugin = new EzenScrollClass(".container", {
+      class: "active",
+      baseline: "middle"
+    });
+
+
+    var online_plugin = new EzenScrollClass("#online",{
+      class: "show",
+      markers: true,
+      baseline: "middle",
+    }); 
+  </script>
 </body>
 
 </html>

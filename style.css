@@ -13,7 +13,10 @@ a{text-decoration:none;}
   --main:#0e7876;
 }
 
-header{width:1400px; margin:0 auto; border:5px solid #000;}
+header{width:100%; margin:0 auto; position: fixed; z-index: 10; background: #fff8;
+backdrop-filter:blur(10px); box-shadow: 0 0 20px #0004; top: 0; transition: all .4s;}
+header.scrolled{top: -30px;}
+
 header #link{border-bottom:1px solid #efefef;}
 header #link ul{display:flex; justify-content:flex-end;}
 header #link a{font-size:14px; color:#757575;
@@ -23,6 +26,8 @@ header #link a:hover{text-decoration:underline;}
 
 header .inner{height:150px; display:flex;
   justify-content:space-between; align-items:center;}
+header.scrolled .inner{height: 80px;}
+
 header #gnb > ul{display:flex; gap:16px;}  
 header #gnb li{position:relative;}
 header #gnb .menu{font-size:22px; color:#333; font-weight:bold;
@@ -58,9 +63,8 @@ header #gnb li .sub a:hover::before{content:""; width:6px; height:6px;
 header #user ul{display:flex; gap:15px;}
 
 
-main{
-  border:5px solid #000;}
-main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
+main{padding-top: 180px;}
+main .inner{width: 1400px; margin: 0 auto;}
 
 
 #main_view{width: 1400px; height: 550px;}
@@ -77,7 +81,8 @@ main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
 
 .container{display: flex; gap: 40px;}
 
-#notice{width: 50%;}
+#notice{width: 50%; transform: translateX(-100%); opacity: 0; transition: all .4s;}
+.active #notice{transform: translateX(0); opacity: 1;}
 #notice h2{font-size: 30px; margin-bottom: 30px; display: flex; 
   justify-content: space-between;}
 #notice h2 a{width: 49px;height: 49px; border: 1px solid black; 
@@ -96,7 +101,8 @@ main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
   overflow: hidden; text-overflow: ellipsis;}/* 벤터프리픽스 : css권고안에 포함되지 않거나, 완벽하게 제정된 상태가 아닌기능*/
 
 
-#civil{width: 50%;}
+#civil{width: 50%; transform: translateX(100%); opacity: 0; transition: all .4s;}
+.active #civil{transform: translateX(0); opacity: 1;}
 #civil h2{font-size: 30px; margin-bottom: 30px; display: flex;
   justify-content: space-between;}
 #civil h2 b{font-weight: bold;}
@@ -123,11 +129,22 @@ main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
 
 
 
+
+#online.show li{transform: translateY(0); opacity: 1;}
+
+
+
+
 #online h2{font-size: 30px; margin-bottom: 30px; display: flex; justify-content: space-between;}
 #online b{font-weight: bold;}
 #online h2 a{width: 49px; height: 49px; border: 1px solid black; background: url(./images/more-plus.png) no-repeat
   no-repeat center; font-size: 0; border-radius: 50%;}
-#online li{width: 320px;}
+
+#online li{width: 320px; transform: translateY(200px); opacity: 0; transition: all .5s;}
+#online li:nth-child(2){transition-delay: 0.10s;}
+#online li:nth-child(3){transition-delay: 0.15s;}
+#online li:nth-child(4){transition-delay: 0.20s;}
+
 #online img{width: 100%;}
 #online ul{display: flex; gap: 40px;}
 #online .image{ border: 1px solid black; border-radius: 15px;}
@@ -153,6 +170,7 @@ main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
 #colle img{transition: all .3s; border-radius: 15px; transition: all .3s;}
 #colle .title{margin-top: 30px;}
 #colle img:hover{transform: scale(1.05);}
+#colle .image{border-radius: 15px; overflow: hidden;}
 #colle .image:hover{box-shadow: 0 8px 21px #0003;}*/
 
 
@@ -180,7 +198,7 @@ main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
 
 
 .community_wrapper{height: 500px; background: #14a677; padding-top: 60px;
-  background: linear-gradient(#14a677 80%, #fff 70%)}
+  background: linear-gradient(#14a677 80%, #fff 70%);}
 .community_wrapper::before{content:url(./images/bg-community.png); position: absolute; top: 680px; right: 0
   ;}
 #community{width: 1400px; margin: 0 auto; outline: 2px solid #00f; position: relative; margin-top: 100px;}
@@ -211,7 +229,14 @@ main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
 #community .subject{margin-left: 10px; color: #0e7876; font-weight: bold;}
 
 
-#honor h2{margin-top: 50px; display: flex; justify-content: space-between;}
+
+
+
+#honor ul{display: flex;}
+#honor ul img{width: 200px;}
+
+
+/*#honor h2{margin-top: 50px; display: flex; justify-content: space-between;}
 #honor h2{font-size: 30px;}
 #honor h2 a{width: 49px; height: 49px; border: 1px solid black; background: url(./images/more-plus.png)
   no-repeat center center; border-radius: 50%; font-size: 0;}
@@ -221,5 +246,5 @@ main .inner{width: 1400px; margin: 0 auto; border: 5px solid #f00;}
 #honor li:hover .image{box-shadow: 0 8px 21px #0003;}
 #honor img{width: 100%; transition: all .3s;}
 #honor li:hover img{transform: scale(1.05);}
-#honor .title{text-align: center; font-weight: bold; font-size: 22px; margin-top: 20px; color: #494646;}
+#honor .title{text-align: center; font-weight: bold; font-size: 22px; margin-top: 20px; color: #494646;}*/
 
